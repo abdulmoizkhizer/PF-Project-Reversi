@@ -27,3 +27,37 @@ struct Game {
     int    moveCount;
     int    capacity;
 };
+
+// ---- Board rules ----
+void  initBoard(Board* b);                                     // Azar
+Cell  opponentOf(Cell p);                                      // Azar
+int   getFlipMask(const Board* b, int r, int c, Cell p);       // Moiz
+bool  isValidMove(const Board* b, int r, int c, Cell p);       // Azar
+int   applyMove(Board* b, int r, int c, Cell p);               // Moiz
+bool  hasAnyMove(const Board* b, Cell p);                      // Azar
+int   countDiscs(const Board* b, Cell p);                      // Moiz
+bool  isBoardFull(const Board* b);                             // Azar
+
+// ---- Game state ----
+void  initGame(Game* g, const char* name1, const char* name2); // Moiz
+void  freeGame(Game* g);                                       // Moiz
+void  addHistory(Game* g, Move m);                             // Azar
+void  switchTurn(Game* g);                                     // Azar
+bool  isGameOver(const Game* g);                               // Moiz
+Cell  getWinner(const Game* g);                                // Azar
+
+// ---- Storage (binary file) ----
+bool  saveGame(const Game* g, const char* file);               // Moiz
+bool  loadGame(Game* g, const char* file);                     // Azar
+
+// ---- User interface ----
+void  printBoard(const Board* b);                              // Moiz
+void  showScore(const Game* g);                                 // Moiz
+int   showMenu();                                               // Azar
+char  readCommand(int* row, int* col);                          // Azar
+char  playTurn(Game* g);                                       // Moiz
+void  newGameSetup(Game* g);                                   // Moiz
+void  runGame(Game* g);                                        // Moiz
+
+
+
