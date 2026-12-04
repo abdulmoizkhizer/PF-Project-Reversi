@@ -61,3 +61,30 @@ void  runGame(Game* g);                                        // Moiz
 
 
 
+int main() {
+    Game game;
+    game.history   = nullptr;
+    game.moveCount = 0;
+    game.capacity  = 0;
+
+    int choice = 0;
+    do {
+        choice = showMenu();
+        switch (choice) {
+            case 1:
+                break;
+            case 2:
+                break;
+            case 3:
+                cout << "Bye!\n";
+                break;
+            default:
+                cout << "Please pick 1, 2 or 3.\n";
+                break;
+        }
+    } while (choice != 3);
+
+    freeGame(&game);
+    return 0;
+}
+
