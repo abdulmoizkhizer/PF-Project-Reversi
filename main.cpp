@@ -157,6 +157,18 @@ bool hasAnyMove(const Board* b, Cell p) {
    
 }
 
+int countDiscs(const Board* b, Cell p) {
+    int count = 0;
+    for (int r = 0; r < SIZE; r++) {
+        for (int c = 0; c < SIZE; c++) {
+            if (b->grid[r][c] == p) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
 int main() {
     Game game;
     game.history   = nullptr;
