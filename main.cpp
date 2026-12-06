@@ -117,8 +117,16 @@ int getFlipMask(const Board* b, int r, int c, Cell p) {
 
 
 
-bool isValidMove(const Board* b, int r, int c, Cell p) {
+bool isValidMove(const Board* b, int r, int c, Cell p){
+    if (r < 0 || r >= SIZE || c < 0 || c >= SIZE)
+        return false;
+    
+    if (b->grid[r][c] != EMPTY)
+        return false;
+    
+    return getFlipMask(b, r, c, p) != 0;
 }
+
 
 int applyMove(Board* b, int r, int c, Cell p) {
     int mask = getFlipMask(b, r, c, p);
