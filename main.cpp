@@ -94,23 +94,19 @@ int getFlipMask(const Board* b, int r, int c, Cell p) {
     if (b->grid[r][c] != EMPTY) {
         return 0;
     }
-
     Cell opp = opponentOf(p);
     int mask = 0;
-
     // we walk in all 8 directions
     for (int d = 0; d < DIRS; d++) {
         int cr = r + dr[d];
         int cc = c + dc[d];
         int count = 0;
-
         // walking over opponent discs.
         while (cr >= 0 && cr < SIZE && cc >= 0 && cc < SIZE && b->grid[cr][cc] == opp) {
             cr += dr[d];
             cc += dc[d];
             count++;
         }
-
         // is the disc our own disc?
         if (count > 0 && cr >= 0 && cr < SIZE && cc >= 0 && cc < SIZE && b->grid[cr][cc] == p) {
             mask |= (1 << d);
@@ -122,9 +118,32 @@ int getFlipMask(const Board* b, int r, int c, Cell p) {
 
 
 bool isValidMove(const Board* b, int r, int c, Cell p) {
-    
 }
 
+int applyMove(Board* b, int r, int c, Cell p) {
+    int mask = getFlipMask(b, r, c, p);
+    if (mask == 0) {
+        return -1;
+    }
+    b -> grid[r][c] == p;
+    Cell opp = opponentOf(p);
+    int flipped = 0;
+
+    for (int d = 0; d < DIRS; d++) {
+        if (mask & (1 << d)) {
+            int cr = r + dr[d];
+            int cc = c + dc[d];
+            // This mask proves that this walk ends on our own disc, inside the board.
+            while (b->grid[cr][cc] == opp) {
+                b->grid[cr][cc] = p;
+                flipped++;
+                cr += dr[d];
+                cc += dc[d];
+            }
+        }
+    }
+    return flipped;
+}
 
 int main() {
     Game game;
