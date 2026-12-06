@@ -154,7 +154,13 @@ int applyMove(Board* b, int r, int c, Cell p) {
 }
 
 bool hasAnyMove(const Board* b, Cell p) {
-   
+     for (int r = 0; r < SIZE; r++){
+        for (int c = 0; c < SIZE; c++){
+            if (isValidMove(b, r, c, p))
+                return true;
+        }
+    }
+    return false; 
 }
 
 int countDiscs(const Board* b, Cell p) {
