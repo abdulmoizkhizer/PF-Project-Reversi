@@ -153,6 +153,10 @@ int applyMove(Board* b, int r, int c, Cell p) {
     return flipped;
 }
 
+bool hasAnyMove(const Board* b, Cell p) {
+   
+}
+
 int main() {
     Game game;
     game.history   = nullptr;
