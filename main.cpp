@@ -74,6 +74,20 @@ void initBoard(Board* b) {
 }
 
 
+Cell opponentOf(Cell p) {
+    // TODO (Azar)
+    if (p==WHITE) {
+        return BLACK;
+    }
+    else if (p==BLACK) {
+        return WHITE;
+    }
+    else {
+        return EMPTY;
+    }
+}
+
+
 int main() {
     Game game;
     game.history   = nullptr;
