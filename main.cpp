@@ -120,6 +120,12 @@ int getFlipMask(const Board* b, int r, int c, Cell p) {
 }
 
 
+
+bool isValidMove(const Board* b, int r, int c, Cell p) {
+    
+}
+
+
 int main() {
     Game game;
     game.history   = nullptr;
