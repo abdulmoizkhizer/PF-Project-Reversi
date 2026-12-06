@@ -175,6 +175,16 @@ int countDiscs(const Board* b, Cell p) {
     return count;
 }
 
+bool isBoardFull(const Board* b) {
+    for (int r = 0; r < SIZE; r++) {
+        for (int c = 0; c < SIZE; c++) {
+            if (b->grid[r][c] == EMPTY)
+                return false;
+        }
+    }
+    return true;
+}
+
 int main() {
     Game game;
     game.history   = nullptr;
