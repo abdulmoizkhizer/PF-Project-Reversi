@@ -60,6 +60,19 @@ void  newGameSetup(Game* g);                                   // Moiz
 void  runGame(Game* g);                                        // Moiz
 
 
+void initBoard(Board* b) {
+    // TODO (Azar): clear the grid, then set the 4 center discs.
+    for (int r=0; r<SIZE; r++) {
+        for (int c=0; c<SIZE; c++) {
+            b->grid[r][c] = EMPTY;
+        }
+    }
+    b->grid[3][3] = WHITE;
+    b->grid[3][4] = BLACK;
+    b->grid[4][3] = BLACK;
+    b->grid[4][4] = WHITE;
+}
+
 
 int main() {
     Game game;
