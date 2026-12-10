@@ -222,6 +222,33 @@ void switchTurn(Game* g) {
 }
 
 
+// user interface
+
+void printBoard(const Board* b) {
+    cout << "  a b c d e f g h" << endl;
+    for (int r = 0; r < SIZE; r++) {
+        cout << (r + 1);
+        for (int c = 0; c < SIZE; c++) {
+            switch (b->grid[r][c]) {
+                case BLACK: cout << " B"; break;
+                case WHITE: cout << " W"; break;
+                default:    cout << " ."; break;
+            }
+        }
+        cout << endl;
+    }
+}
+
+void showScore(const Game* g) {
+    int p1Count = countDiscs(&g->board, g->p1.color);
+    int p2Count = countDiscs(&g->board, g->p2.color);
+
+    cout << g->p1.name << ": " << p1Count << endl;
+    cout << g->p2.name << ": " << p2Count << endl;
+}
+
+//////////////////////////////////////////////////////////////////////////////////////
+
 int main() {
     Game game;
     game.history   = nullptr;
