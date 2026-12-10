@@ -212,7 +212,15 @@ void freeGame(Game* g) {
 }
 
 void addHistory(Game* g, Move m) {
-    
+    if (g->moveCount == g->capacity) {
+        int newCap = g->capacity * 2;
+        Move* bigger = new Move[newCap];
+        for (int i = 0; i < g->moveCount; i++){
+        bigger[i] = g->history[i];
+        }
+        delete[] g->history;
+        g->history = bigger;
+        g->capacity = newCap;
 }
 
 
