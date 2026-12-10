@@ -241,7 +241,12 @@ bool isGameOver(const Game* g) {
 
 
 Cell getWinner(const Game* g) {
-    
+    int black = countDiscs(&g->board, BLACK);
+    int white = countDiscs(&g->board, WHITE);
+
+    if (black>white){ return BLACK;}
+    if (white > black){ return WHITE;}
+    return EMPTY;
 }
 // user interface
 
