@@ -215,6 +215,13 @@ void addHistory(Game* g, Move m) {
     
 }
 
+
+void switchTurn(Game* g) {
+    g->turn = opponentOf(g->turn);
+    (void)g;
+}
+
+
 int main() {
     Game game;
     game.history   = nullptr;
