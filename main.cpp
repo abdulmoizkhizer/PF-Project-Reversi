@@ -239,6 +239,10 @@ bool isGameOver(const Game* g) {
     return false;
 }
 
+
+Cell getWinner(const Game* g) {
+    
+}
 // user interface
 
 void printBoard(const Board* b) {
