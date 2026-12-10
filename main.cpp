@@ -296,6 +296,30 @@ int showMenu() {
 }
 
 char readCommand(int* row, int* col) {
+     char input[10];
+        cin >> setw(10) >> input;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            return 0;
+        }
+        cin.ignore(1000, '\n');
+        if (strcmp(input, "s") == 0 || strcmp(input, "S") == 0) return 'S';
+        if (strcmp(input, "q") == 0 || strcmp(input, "Q") == 0) return 'Q';
+
+        if (strlen(input) == 2) {
+            char letter = tolower(input[0]);
+            int cc = letter - 'a';
+            int rr = input[1] - '1';
+
+            if (cc >= 0 && cc < SIZE && rr >= 0 && rr < SIZE) {
+                *col = cc;
+                *row = rr;
+                return 'M';
+            }
+        }
+        return 0;
+    }
 }
 
 
