@@ -229,6 +229,15 @@ void switchTurn(Game* g) {
     (void)g;
 }
 
+bool isGameOver(const Game* g) {
+    if (isBoardFull(&g->board)) {
+        return true;
+    }
+    if (!hasAnyMove(&g->board, BLACK) && !hasAnyMove(&g->board, WHITE)) {
+        return true;
+    }
+    return false;
+}
 
 // user interface
 
