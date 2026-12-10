@@ -204,6 +204,13 @@ void initGame(Game* g, const char* name1, const char* name2) {
     (void)g; (void)name1; (void)name2;
 }
 
+void freeGame(Game* g) {
+    delete[] g->history;
+    g->history = nullptr;
+    g->moveCount = 0;
+    g->capacity = 0;
+}
+
 int main() {
     Game game;
     game.history   = nullptr;
