@@ -248,6 +248,25 @@ Cell getWinner(const Game* g) {
     if (white > black){ return WHITE;}
     return EMPTY;
 }
+
+// storage
+
+bool saveGame(const Game* g, const char* file) {
+    ofstream out(file, ios::binary);
+    if (!out) return false;
+
+    out.write(reinterpret_cast<const char*>(&g->board), sizeof(Board));
+    out.write(reinterpret_cast<const char*>(&g->turn), sizeof(Cell));
+    out.write(reinterpret_cast<const char*>(&g->p1), sizeof(Player));
+    out.write(reinterpret_cast<const char*>(&g->p2), sizeof(Player));
+    out.write(reinterpret_cast<const char*>(&g->moveCount), sizeof(int));
+    out.write(reinterpret_cast<const char*>(g->history), g->moveCount * sizeof(Move));
+
+    if (!out) return false;
+    return true;
+}
+
+
 // user interface
 
 void printBoard(const Board* b) {
