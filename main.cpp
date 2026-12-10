@@ -273,6 +273,9 @@ void showScore(const Game* g) {
     cout << g->p2.name << ": " << p2Count << endl;
 }
 
+int showMenu() {
+    
+}
 //////////////////////////////////////////////////////////////////////////////////////
 
 int main() {
