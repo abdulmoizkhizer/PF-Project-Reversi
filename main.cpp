@@ -274,8 +274,12 @@ void showScore(const Game* g) {
 }
 
 int showMenu() {
-    
 }
+
+char readCommand(int* row, int* col) {
+}
+
+
 //////////////////////////////////////////////////////////////////////////////////////
 
 int main() {
