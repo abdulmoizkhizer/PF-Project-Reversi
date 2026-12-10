@@ -211,6 +211,10 @@ void freeGame(Game* g) {
     g->capacity = 0;
 }
 
+void addHistory(Game* g, Move m) {
+    
+}
+
 int main() {
     Game game;
     game.history   = nullptr;
