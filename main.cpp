@@ -293,6 +293,20 @@ void showScore(const Game* g) {
 }
 
 int showMenu() {
+     cout << "\n=== REVERSI ===\n";
+        cout << "1) New game\n";
+        cout << "2) Load game\n";
+        cout << "3) Quit\n";
+        cout << "Choose: ";
+        int choice;
+        cin >> choice;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            return 0;
+        }
+        cin.ignore(1000, '\n');
+        return choice;
 }
 
 char readCommand(int* row, int* col) {
