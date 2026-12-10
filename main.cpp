@@ -185,6 +185,25 @@ bool isBoardFull(const Board* b) {
     return true;
 }
 
+void initGame(Game* g, const char* name1, const char* name2) {
+    initBoard(&g->board)
+
+    strncpy(g->p1.name, name1, NAME_LEN - 1);
+    g->p1.name[NAME_LEN - 1] = '\0';
+
+    strncpy(g->p2.name, name2, NAME_LEN - 1);
+    g->p2.name[NAME_LEN - 1] = '\0';
+
+    g->p1.color = BLACK;
+    g->p2.color = WHITE;
+    g->turn = BLACK;
+    g->moveCount = 0;
+    g->capacity = INITIAL_CAPACITY;
+    g->history = new Move[INITIAL_CAPACITY];
+
+    (void)g; (void)name1; (void)name2;
+}
+
 int main() {
     Game game;
     game.history   = nullptr;
