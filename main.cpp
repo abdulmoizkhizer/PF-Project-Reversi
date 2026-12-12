@@ -347,6 +347,32 @@ char readCommand(int* row, int* col) {
     }
 }
 
+bool loadGame(Game* g, const char* file) {
+    ifstream in(file, ios::binary);
+    if (!in) return false;                      
+      Game tmp;                                   
+     tmp.history = nullptr;
+
+     in.read(reinterpret_cast<char*>(&tmp.board), sizeof(Board));
+     in.read(reinterpret_cast<char*>(&tmp.turn), sizeof(Cell));
+     in.read(reinterpret_cast<char*>(&tmp.p1), sizeof(Player));
+     in.read(reinterpret_cast<char*>(&tmp.p2), sizeof(Player));
+    in.read(reinterpret_cast<char*>(&tmp.moveCount), sizeof(int));
+       if (!in) return false;                      
+    if (tmp.moveCount < 0 || tmp.moveCount > SIZE * SIZE) return false;
+    if (tmp.turn != BLACK && tmp.turn != WHITE) return false;
+      tmp.p1.name[NAME_LEN - 1] = '\0';           
+      tmp.p2.name[NAME_LEN - 1] = '\0';
+    tmp.capacity = max(INITIAL_CAPACITY, tmp.moveCount * 2);
+    tmp.history = new Move[tmp.capacity];
+    in.read(reinterpret_cast<char*>(tmp.history), tmp.moveCount * sizeof(Move));
+    if (!in) {                                   
+        delete[] tmp.history;
+        return false;
+    }
+    *g = tmp;                             
+return true;
+}
 
 //////////////////////////////////////////////////////////////////////////////////////
 
