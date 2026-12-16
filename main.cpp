@@ -131,6 +131,20 @@ bool isValidMove(const Board* b, int r, int c, Cell p){
     return getFlipMask(b, r, c, p) != 0;
 }
 
+int findLegalMoves(const Board* b, Cell p, Move moves[]) {
+    int count = 0;
+    for (int r = 0; r < SIZE; r++) {
+        for (int c = 0; c < SIZE; c++) {
+            if (isValidMove(b, r, c, p)) {
+                moves[count].row = r;
+                moves[count].col = c;
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
 
 int applyMove(Board* b, int r, int c, Cell p) {
     int mask = getFlipMask(b, r, c, p);
