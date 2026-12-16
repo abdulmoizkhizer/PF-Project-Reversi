@@ -2,6 +2,8 @@
 #include <fstream>
 #include <cstring>
 #include <iomanip>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 const int   SIZE             = 8;
