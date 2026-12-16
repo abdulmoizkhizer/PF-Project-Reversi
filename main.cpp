@@ -8,7 +8,7 @@ const int   SIZE             = 8;
 const int   NAME_LEN         = 20;
 const int   DIRS             = 8;
 const int   INITIAL_CAPACITY = 8;
-const char* SAVE_FILE        = "saves/game.dat";
+const char* SAVE_FILE        = "game.dat";
 
 const int dr[DIRS] = {-1, -1, -1,  0, 0,  1, 1, 1};
 const int dc[DIRS] = {-1,  0,  1, -1, 1, -1, 0, 1};
