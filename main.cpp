@@ -447,8 +447,17 @@ char playTurn(Game* g) {
             }
             return 'S';
 
-        case 'Q':
-            return 'Q';
+                case 'Q':
+            cout << "Quit without saving? (y/n): ";
+            {
+                char answer;
+                cin >> answer;
+                cin.ignore(1000, '\n');
+                if (answer == 'y' || answer == 'Y') {
+                    return 'Q';
+                }
+            }
+            return 'X';
 
         case 'H':
             cout << "Type a square like d3 to play." << endl;
