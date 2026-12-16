@@ -483,14 +483,14 @@ void newGameSetup(Game* g) {
 
 void runGame(Game* g) {
     while (!isGameOver(g)) {
-        printBoard(&g->board);
+        printBoard(g);
         showScore(g);
         char r = playTurn(g);
         if (r == 'Q') {
             return;
         }
     }
-    printBoard(&g->board);
+    printBoard(g));
     showScore(g);
     cout << "Game over!" << endl;
 
