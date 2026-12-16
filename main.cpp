@@ -371,7 +371,6 @@ char readCommand(int* row, int* col) {
                 *row = rr;
                 return 'M';
             }
-        }
         return 0;
     }
 }
