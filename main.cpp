@@ -133,7 +133,7 @@ int applyMove(Board* b, int r, int c, Cell p) {
     if (mask == 0) {
         return -1;
     }
-    b -> grid[r][c] == p;
+    b -> grid[r][c] = p;
     Cell opp = opponentOf(p);
     int flipped = 0;
 
@@ -186,7 +186,7 @@ bool isBoardFull(const Board* b) {
 }
 
 void initGame(Game* g, const char* name1, const char* name2) {
-    initBoard(&g->board)
+    initBoard(&g->board);
 
     strncpy(g->p1.name, name1, NAME_LEN - 1);
     g->p1.name[NAME_LEN - 1] = '\0';
