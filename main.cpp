@@ -328,7 +328,7 @@ bool loadGame(Game* g, const char* file) {
     ifstream in(file, ios::binary);
     if (!in) return false;
 
-    Game tmp;
+    Game tmp = {};
     tmp.history = nullptr;
 
     in.read(reinterpret_cast<char*>(&tmp.board), sizeof(Board));
