@@ -549,6 +549,7 @@ void runGame(Game* g) {
 //////////////////////////////////////////////////////////////////////////////////////
 
 int main() {
+     srand(time(0));
     Game game = {};
 
     ofstream create(SAVE_FILE, ios::binary | ios::app);
