@@ -442,7 +442,6 @@ char playTurn(Game* g) {
 void newGameSetup(Game* g) {
     char n1[NAME_LEN];
     char n2[NAME_LEN];
-    cin.ignore(1000, '\n');   // only if showMenu left the newline behind
 
     cout << "Player 1 (Black) name: ";
     cin.getline(n1, NAME_LEN);
