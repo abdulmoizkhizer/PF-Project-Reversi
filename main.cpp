@@ -38,6 +38,8 @@ int   getFlipMask(const Board* b, int r, int c, Cell p);       // Moiz
 bool  isValidMove(const Board* b, int r, int c, Cell p);       // Azar
 int   applyMove(Board* b, int r, int c, Cell p);               // Moiz
 bool  hasAnyMove(const Board* b, Cell p);                      // Azar
+int  findLegalMoves(const Board* b, Cell p, Move moves[]);   // Azar
+bool chooseRandomMove(const Game* g, int* row, int* col);    // Azar
 int   countDiscs(const Board* b, Cell p);                      // Moiz
 bool  isBoardFull(const Board* b);                             // Azar
 
