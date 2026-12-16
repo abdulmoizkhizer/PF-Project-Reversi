@@ -266,7 +266,32 @@ bool saveGame(const Game* g, const char* file) {
     return true;
 }
 
+bool loadGame(Game* g, const char* file) {
+    ifstream in(file, ios::binary);
+    if (!in) return false;                      
+      Game tmp;                                   
+     tmp.history = nullptr;
 
+     in.read(reinterpret_cast<char*>(&tmp.board), sizeof(Board));
+     in.read(reinterpret_cast<char*>(&tmp.turn), sizeof(Cell));
+     in.read(reinterpret_cast<char*>(&tmp.p1), sizeof(Player));
+     in.read(reinterpret_cast<char*>(&tmp.p2), sizeof(Player));
+    in.read(reinterpret_cast<char*>(&tmp.moveCount), sizeof(int));
+       if (!in) return false;                      
+    if (tmp.moveCount < 0 || tmp.moveCount > SIZE * SIZE) return false;
+    if (tmp.turn != BLACK && tmp.turn != WHITE) return false;
+      tmp.p1.name[NAME_LEN - 1] = '\0';           
+      tmp.p2.name[NAME_LEN - 1] = '\0';
+    tmp.capacity = max(INITIAL_CAPACITY, tmp.moveCount * 2);
+    tmp.history = new Move[tmp.capacity];
+    in.read(reinterpret_cast<char*>(tmp.history), tmp.moveCount * sizeof(Move));
+    if (!in) {                                   
+        delete[] tmp.history;
+        return false;
+    }
+    *g = tmp;                             
+return true;
+}
 // user interface
 
 void printBoard(const Board* b) {
@@ -347,32 +372,50 @@ char readCommand(int* row, int* col) {
     }
 }
 
-bool loadGame(Game* g, const char* file) {
-    ifstream in(file, ios::binary);
-    if (!in) return false;                      
-      Game tmp;                                   
-     tmp.history = nullptr;
 
-     in.read(reinterpret_cast<char*>(&tmp.board), sizeof(Board));
-     in.read(reinterpret_cast<char*>(&tmp.turn), sizeof(Cell));
-     in.read(reinterpret_cast<char*>(&tmp.p1), sizeof(Player));
-     in.read(reinterpret_cast<char*>(&tmp.p2), sizeof(Player));
-    in.read(reinterpret_cast<char*>(&tmp.moveCount), sizeof(int));
-       if (!in) return false;                      
-    if (tmp.moveCount < 0 || tmp.moveCount > SIZE * SIZE) return false;
-    if (tmp.turn != BLACK && tmp.turn != WHITE) return false;
-      tmp.p1.name[NAME_LEN - 1] = '\0';           
-      tmp.p2.name[NAME_LEN - 1] = '\0';
-    tmp.capacity = max(INITIAL_CAPACITY, tmp.moveCount * 2);
-    tmp.history = new Move[tmp.capacity];
-    in.read(reinterpret_cast<char*>(tmp.history), tmp.moveCount * sizeof(Move));
-    if (!in) {                                   
-        delete[] tmp.history;
-        return false;
+char playTurn(Game* g) {
+    int row = 0;
+    int col = 0;
+    char cmd = readCommand(&row, &col);
+
+    switch (cmd) {
+        case 'M':
+            if (!isValidMove(&g->board, row, col, g->turn)) {
+                cout << "That move is not allowed. Try another square." << endl;
+                return 'X';
+            }
+            applyMove(&g->board, row, col, g->turn);
+            {
+                Move m;
+                m.row = row;
+                m.col = col;
+                addHistory(g, m);
+            }
+            switchTurn(g);
+
+            if (!hasAnyMove(&g->board, g->turn)) {
+                cout << "Pass" << endl;
+                switchTurn(g);
+            }
+            return 'M';
+
+        case 'S':
+            if (saveGame(g, SAVE_FILE)) {
+                cout << "Successfully saved!" << endl;
+            } else {
+                cout << "Saving failed!" << endl;
+            }
+            return 'S';
+
+        case 'Q':
+            return 'Q';
+
+        default:
+            cout << "Invalid input. Try something like d3." << endl;
+            return 'X';
     }
-    *g = tmp;                             
-return true;
 }
+
 
 //////////////////////////////////////////////////////////////////////////////////////
 
