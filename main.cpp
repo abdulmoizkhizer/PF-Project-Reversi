@@ -336,7 +336,6 @@ bool loadGame(Game* g, const char* file) {
     in.read(reinterpret_cast<char*>(&tmp.p1), sizeof(Player));
     in.read(reinterpret_cast<char*>(&tmp.humanColor), sizeof(Cell));
     in.read(reinterpret_cast<char*>(&tmp.difficulty), sizeof(int));
-    in.read(reinterpret_cast<char*>(&tmp.difficulty), sizeof(int));
     in.read(reinterpret_cast<char*>(&tmp.moveCount), sizeof(int));
     if (!in) return false;
 
