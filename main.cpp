@@ -595,9 +595,15 @@ void newGameSetup(Game* g) {
 }
 
 void runGame(Game* g) {
-    while (!isGameOver(g)) {
+while (!isGameOver(g)) {
         printBoard(g);
         showScore(g);
+
+        if (g->turn != g->humanColor) {
+            computerTurn(g);
+            continue;
+        }
+
         char r = playTurn(g);
         if (r == 'Q') {
             return;
@@ -606,7 +612,7 @@ void runGame(Game* g) {
     printBoard(g);
     showScore(g);
     cout << "Game over!" << endl;
-
+    
     Cell winner = getWinner(g);
     if (winner == EMPTY) {
         cout << "It's a tie!" << endl;
