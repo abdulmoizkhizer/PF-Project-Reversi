@@ -416,6 +416,19 @@ char playTurn(Game* g) {
     }
 }
 
+void newGameSetup(Game* g) {
+    char n1[NAME_LEN];
+    char n2[NAME_LEN];
+    cin.ignore(1000, '\n');   // only if showMenu left the newline behind
+
+    cout << "Player 1 (Black) name: ";
+    cin.getline(n1, NAME_LEN);
+
+    cout << "Player 2 (White) name: ";
+    cin.getline(n2, NAME_LEN);
+
+    initGame(g, n1, n2);
+}
 
 //////////////////////////////////////////////////////////////////////////////////////
 
