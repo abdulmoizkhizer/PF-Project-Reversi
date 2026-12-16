@@ -318,6 +318,8 @@ bool loadGame(Game* g, const char* file) {
     if (tmp.turn != BLACK && tmp.turn != WHITE) return false;
     if (tmp.p1.color != BLACK && tmp.p1.color != WHITE) return false;
     if (tmp.p2.color != BLACK && tmp.p2.color != WHITE) return false;
+    if (tmp.humanColor != BLACK && tmp.humanColor != WHITE) return false;
+    if (tmp.difficulty != 1 && tmp.difficulty != 2) return false;
 
     for (int r = 0; r < SIZE; r++) {
         for (int c = 0; c < SIZE; c++) {
