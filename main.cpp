@@ -295,6 +295,8 @@ bool saveGame(const Game* g, const char* file) {
     out.write(reinterpret_cast<const char*>(&g->turn), sizeof(Cell));
     out.write(reinterpret_cast<const char*>(&g->p1), sizeof(Player));
     out.write(reinterpret_cast<const char*>(&g->p2), sizeof(Player));
+    out.write(reinterpret_cast<const char*>(&g->humanColor), sizeof(Cell));
+    out.write(reinterpret_cast<const char*>(&g->difficulty), sizeof(int));
     out.write(reinterpret_cast<const char*>(&g->moveCount), sizeof(int));
     out.write(reinterpret_cast<const char*>(g->history), g->moveCount * sizeof(Move));
 
