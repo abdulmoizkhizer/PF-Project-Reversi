@@ -526,6 +526,37 @@ char playTurn(Game* g) {
     }
 }
 
+void computerTurn(Game* g) {
+    int row = 0;
+    int col = 0;
+    bool found = false;
+
+    if (g->difficulty == 1) {
+        found = chooseRandomMove(g, &row, &col);
+    } else {
+        found = chooseGreedyMove(g, &row, &col);
+    }
+
+    if (!found) {
+        cout << "Computer has no legal move. Pass!" << endl;
+        switchTurn(g);
+        return;
+    }
+
+    applyMove(&g->board, row, col, g->turn);
+    Move m;
+    m.row = row;
+    m.col = col;
+    addHistory(g, m);
+    cout << "Computer plays " << (char)('a' + col) << (row + 1) << endl;
+    switchTurn(g);
+
+    if (!hasAnyMove(&g->board, g->turn)) {
+        cout << "You have no legal move. Pass!" << endl;
+        switchTurn(g);
+    }
+}
+
 void newGameSetup(Game* g) {
     char n1[NAME_LEN];
     char n2[NAME_LEN];
