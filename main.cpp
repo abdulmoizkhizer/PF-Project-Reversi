@@ -558,24 +558,40 @@ void computerTurn(Game* g) {
 }
 
 void newGameSetup(Game* g) {
-    char n1[NAME_LEN];
-    char n2[NAME_LEN];
+    char name[NAME_LEN];
 
-    cout << "Player 1 (Black) name: ";
-    cin.getline(n1, NAME_LEN);
+    cout << "Your name: ";
+    cin.getline(name, NAME_LEN);
     if (cin.fail()) {
         cin.clear();
         cin.ignore(1000, '\n');
     }
 
-    cout << "Player 2 (White) name: ";
-    cin.getline(n2, NAME_LEN);
+    cout << "Choose your color: 1) Black (you go first)  2) White: ";
+    int side = 1;
+    cin >> side;
     if (cin.fail()) {
         cin.clear();
         cin.ignore(1000, '\n');
+        side = 1;
     }
+    cin.ignore(1000, '\n');
+    g->humanColor = (side == 2) ? WHITE : BLACK;
 
-    initGame(g, n1, n2);
+    cout << "Difficulty: 1) Easy  2) Medium: ";
+    int level = 1;
+    cin >> level;
+    if (cin.fail()) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        level = 1;
+    }
+    cin.ignore(1000, '\n');
+    g->difficulty = (level == 2) ? 2 : 1;
+
+    initGame(g, name, "Computer");
+    g->p1.color = g->humanColor;
+    g->p2.color = opponentOf(g->humanColor);
 }
 
 void runGame(Game* g) {
