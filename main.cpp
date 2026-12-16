@@ -145,6 +145,18 @@ int findLegalMoves(const Board* b, Cell p, Move moves[]) {
     return count;
 }
 
+bool chooseRandomMove(const Game* g, int* row, int* col) {
+    Move moves[SIZE * SIZE];
+    int count = findLegalMoves(&g->board, g->turn, moves);
+    if (count == 0) {
+        return false;
+    }
+    int pick = rand() % count;
+    *row = moves[pick].row;
+    *col = moves[pick].col;
+    return true;
+}
+
 
 int applyMove(Board* b, int r, int c, Cell p) {
     int mask = getFlipMask(b, r, c, p);
