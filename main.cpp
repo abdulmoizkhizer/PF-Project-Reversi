@@ -519,6 +519,9 @@ void runGame(Game* g) {
 int main() {
     Game game = {};
 
+    ofstream create(SAVE_FILE, ios::binary | ios::app);
+    create.close();
+
     while (true) {
         int choice = showMenu();
 
