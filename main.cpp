@@ -29,6 +29,8 @@ struct Game {
     Move*  history;
     int    moveCount;
     int    capacity;
+    Cell   humanColor;   // the color the human plays
+    int    difficulty;   // 1 = easy, 2 = medium
 };
 
 // ---- Board rules ----
