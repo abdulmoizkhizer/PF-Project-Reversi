@@ -414,6 +414,7 @@ char playTurn(Game* g) {
     const char* color = (g->turn == BLACK) ? "Black" : "White";
     cout << name << " (" << color << "), your move: ";
 
+    cout << "Enter a move (like d3), s to save, q to quit: ";
     char cmd = readCommand(&row, &col);
 
     switch (cmd) {
