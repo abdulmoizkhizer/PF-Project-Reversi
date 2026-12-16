@@ -458,9 +458,17 @@ void newGameSetup(Game* g) {
 
     cout << "Player 1 (Black) name: ";
     cin.getline(n1, NAME_LEN);
+    if (cin.fail()) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+    }
 
     cout << "Player 2 (White) name: ";
     cin.getline(n2, NAME_LEN);
+    if (cin.fail()) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+    }
 
     initGame(g, n1, n2);
 }
