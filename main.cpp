@@ -58,7 +58,9 @@ bool  saveGame(const Game* g, const char* file);               // Moiz
 bool  loadGame(Game* g, const char* file);                     // Azar
 
 // ---- User interface ----
-void printBoard(const Game* g);// Moiz
+bool chooseGreedyMove(const Game* g, int* row, int* col);   // Moiz
+void computerTurn(Game* g);                                  // Moiz
+void printBoard(const Game* g);                              // Moiz
 void  showScore(const Game* g);                                 // Moiz
 int   showMenu();                                               // Azar
 char  readCommand(int* row, int* col);                          // Azar
