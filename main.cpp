@@ -430,6 +430,29 @@ void newGameSetup(Game* g) {
     initGame(g, n1, n2);
 }
 
+void runGame(Game* g) {
+    while (!isGameOver(g)) {
+        printBoard(&g->board);
+        showScore(g);
+        char r = playTurn(g);
+        if (r == 'Q') {
+            return;
+        }
+    }
+    printBoard(&g->board);
+    showScore(g);
+    cout << "Game over!" << endl;
+
+    Cell winner = getWinner(g);
+    if (winner == EMPTY) {
+        cout << "It's a tie!" << endl;
+    } else if (winner == g->p1.color) {
+        cout << "Winner: " << g->p1.name << endl;
+    } else {
+        cout << "Winner: " << g->p2.name << endl;
+    }
+}
+
 //////////////////////////////////////////////////////////////////////////////////////
 
 int main() {
