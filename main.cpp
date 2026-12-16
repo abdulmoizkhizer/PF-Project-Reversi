@@ -310,8 +310,8 @@ bool loadGame(Game* g, const char* file) {
     in.read(reinterpret_cast<char*>(&tmp.board), sizeof(Board));
     in.read(reinterpret_cast<char*>(&tmp.turn), sizeof(Cell));
     in.read(reinterpret_cast<char*>(&tmp.p1), sizeof(Player));
-    in.read(reinterpret_cast<char*>(&tmp.p2), sizeof(Player));
-    in.read(reinterpret_cast<char*>(&tmp.moveCount), sizeof(int));
+    in.read(reinterpret_cast<char*>(&tmp.humanColor), sizeof(Cell));
+    in.read(reinterpret_cast<char*>(&tmp.difficulty), sizeof(int));
     if (!in) return false;
 
     if (tmp.moveCount < 0 || tmp.moveCount > SIZE * SIZE) return false;
