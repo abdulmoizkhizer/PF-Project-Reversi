@@ -185,6 +185,24 @@ int applyMove(Board* b, int r, int c, Cell p) {
     return flipped;
 }
 
+bool chooseGreedyMove(const Game* g, int* row, int* col) {
+    int bestFlips = -1;
+    for (int r = 0; r < SIZE; r++) {
+        for (int c = 0; c < SIZE; c++) {
+            if (isValidMove(&g->board, r, c, g->turn)) {
+                Board copy = g->board;
+                int flips = applyMove(&copy, r, c, g->turn);
+                if (flips > bestFlips) {
+                    bestFlips = flips;
+                    *row = r;
+                    *col = c;
+                }
+            }
+        }
+    }
+    return bestFlips >= 0;
+}
+
 bool hasAnyMove(const Board* b, Cell p) {
      for (int r = 0; r < SIZE; r++){
         for (int c = 0; c < SIZE; c++){
