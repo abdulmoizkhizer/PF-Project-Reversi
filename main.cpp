@@ -401,6 +401,11 @@ char readCommand(int* row, int* col) {
 char playTurn(Game* g) {
     int row = 0;
     int col = 0;
+
+    const char* name = (g->turn == g->p1.color) ? g->p1.name : g->p2.name;
+    const char* color = (g->turn == BLACK) ? "Black" : "White";
+    cout << name << " (" << color << "), your move: ";
+
     char cmd = readCommand(&row, &col);
 
     switch (cmd) {
@@ -419,7 +424,8 @@ char playTurn(Game* g) {
             switchTurn(g);
 
             if (!hasAnyMove(&g->board, g->turn)) {
-                cout << "Pass" << endl;
+                const char* passed = (g->turn == g->p1.color) ? g->p1.name : g->p2.name;
+                cout << passed << " has no legal move. Pass!" << endl;
                 switchTurn(g);
             }
             return 'M';
@@ -434,6 +440,11 @@ char playTurn(Game* g) {
 
         case 'Q':
             return 'Q';
+
+        case 'H':
+            cout << "Type a square like d3 to play." << endl;
+            cout << "s = save, q = quit to menu, help = this message." << endl;
+            return 'H';
 
         default:
             cout << "Invalid input. Try something like d3." << endl;
