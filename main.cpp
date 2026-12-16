@@ -316,15 +316,19 @@ bool loadGame(Game* g, const char* file) {
 }
 // user interface
 
-void printBoard(const Board* b) {
+void printBoard(const Board* b, Cell turn) {
     cout << "  a b c d e f g h" << endl;
     for (int r = 0; r < SIZE; r++) {
         cout << (r + 1);
         for (int c = 0; c < SIZE; c++) {
-            switch (b->grid[r][c]) {
-                case BLACK: cout << " B"; break;
-                case WHITE: cout << " W"; break;
-                default:    cout << " ."; break;
+            if (b->grid[r][c] == EMPTY && isValidMove(b, r, c, turn)) {
+                cout << " *";
+            } else {
+                switch (b->grid[r][c]) {
+                    case BLACK: cout << " B"; break;
+                    case WHITE: cout << " W"; break;
+                    default:    cout << " ."; break;
+                }
             }
         }
         cout << endl;
