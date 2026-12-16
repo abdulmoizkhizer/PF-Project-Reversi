@@ -480,54 +480,31 @@ void runGame(Game* g) {
 //////////////////////////////////////////////////////////////////////////////////////
 
 int main() {
-    Game game;
-    game.score1 = 0;
-    game.score2 = 0;
-    new_game(game);
+    Game game = {};
 
-    int choice = -1;
-    while (choice != 0) {
-        print_menu();
-        if (!read_int(choice)) {
-            cout << "Please enter a number.\n";
-            choice = -1;
-            continue;
+    while (true) {
+        int choice = showMenu();
+
+        if (cin.eof() || choice == 3) {
+            break;
         }
 
-        switch (choice) {
-        case 1:
-            new_game(game);
-            print_board(game);
-            break;
-        case 2:
-            if (game.over)
-                cout << "The game is over. Start a new game with option 1.\n";
-            else
-                play_move(game);
-            break;
-        case 3:
-            if (save_game(game, "connect4.dat"))
-                cout << "Game saved.\n";
-            else
-                cout << "Could not save the game.\n";
-            break;
-        case 4:
-            if (load_game(game, "connect4.dat")) {
-                cout << "Game loaded.\n";
-                print_board(game);
+        if (choice == 1) {
+            freeGame(&game);
+            newGameSetup(&game);
+            runGame(&game);
+        }
+        else if (choice == 2) {
+            if (loadGame(&game, SAVE_FILE)) {
+                cout << "Game loaded!" << endl;
+                runGame(&game);
             } else {
-                cout << "Could not load the game (missing or invalid file).\n";
+                cout << "Could not load a saved game." << endl;
             }
-            break;
-        case 5:
-            show_scores(game);
-            break;
-        case 0:
-            cout << "Goodbye!\n";
-            break;
-        default:
-            cout << "Invalid choice. Try again.\n";
         }
     }
+
+    freeGame(&game);
+    cout << "Goodbye!" << endl;
     return 0;
 }
