@@ -382,7 +382,10 @@ char readCommand(int* row, int* col) {
     if (strcmp(input, "q") == 0 || strcmp(input, "Q") == 0) return 'Q';
 
     if (strlen(input) == 2) {
-        char letter = tolower(input[0]);
+        char letter = input[0];
+        if (letter >= 'A' && letter <= 'Z') {
+            letter = letter - 'A' + 'a';
+        }
         int cc = letter - 'a';
         int rr = input[1] - '1';
 
