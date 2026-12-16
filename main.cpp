@@ -273,29 +273,47 @@ bool saveGame(const Game* g, const char* file) {
 
 bool loadGame(Game* g, const char* file) {
     ifstream in(file, ios::binary);
-    if (!in) return false;                      
-      Game tmp;                                   
-     tmp.history = nullptr;
+    if (!in) return false;
 
-     in.read(reinterpret_cast<char*>(&tmp.board), sizeof(Board));
-     in.read(reinterpret_cast<char*>(&tmp.turn), sizeof(Cell));
-     in.read(reinterpret_cast<char*>(&tmp.p1), sizeof(Player));
-     in.read(reinterpret_cast<char*>(&tmp.p2), sizeof(Player));
+    Game tmp;
+    tmp.history = nullptr;
+
+    in.read(reinterpret_cast<char*>(&tmp.board), sizeof(Board));
+    in.read(reinterpret_cast<char*>(&tmp.turn), sizeof(Cell));
+    in.read(reinterpret_cast<char*>(&tmp.p1), sizeof(Player));
+    in.read(reinterpret_cast<char*>(&tmp.p2), sizeof(Player));
     in.read(reinterpret_cast<char*>(&tmp.moveCount), sizeof(int));
-       if (!in) return false;                      
+    if (!in) return false;
+
     if (tmp.moveCount < 0 || tmp.moveCount > SIZE * SIZE) return false;
     if (tmp.turn != BLACK && tmp.turn != WHITE) return false;
-      tmp.p1.name[NAME_LEN - 1] = '\0';           
-      tmp.p2.name[NAME_LEN - 1] = '\0';
-    tmp.capacity = max(INITIAL_CAPACITY, tmp.moveCount * 2);
+    if (tmp.p1.color != BLACK && tmp.p1.color != WHITE) return false;
+    if (tmp.p2.color != BLACK && tmp.p2.color != WHITE) return false;
+
+    for (int r = 0; r < SIZE; r++) {
+        for (int c = 0; c < SIZE; c++) {
+            Cell x = tmp.board.grid[r][c];
+            if (x != EMPTY && x != BLACK && x != WHITE) return false;
+        }
+    }
+
+    tmp.p1.name[NAME_LEN - 1] = '\0';
+    tmp.p2.name[NAME_LEN - 1] = '\0';
+
+    tmp.capacity = INITIAL_CAPACITY;
+    if (tmp.moveCount * 2 > INITIAL_CAPACITY) {
+        tmp.capacity = tmp.moveCount * 2;
+    }
     tmp.history = new Move[tmp.capacity];
+
     in.read(reinterpret_cast<char*>(tmp.history), tmp.moveCount * sizeof(Move));
-    if (!in) {                                   
+    if (!in) {
         delete[] tmp.history;
         return false;
     }
-    *g = tmp;                             
-return true;
+    delete[] g->history;
+    *g = tmp;
+    return true;
 }
 // user interface
 
