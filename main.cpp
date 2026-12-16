@@ -500,7 +500,7 @@ void runGame(Game* g) {
             return;
         }
     }
-    printBoard(g));
+    printBoard(g);
     showScore(g);
     cout << "Game over!" << endl;
 
